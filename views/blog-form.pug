@@ -1,0 +1,48 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+
+    title Create Blog | Blog-Master-Pro
+
+    link(rel="stylesheet" href="/css/auth.css")
+    link(rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css")
+
+  body
+
+    .auth-container
+      .auth-cards
+
+        h1 Create New Blog
+
+        if error_msg
+          .message.error= error_msg
+
+        if success_msg
+          .message.success= success_msg
+
+        form(action="/blogs/add" method="POST" enctype="multipart/form-data")
+
+          // TITLE
+          .form-group
+            label Title
+            input(type="text" name="title" required)
+
+          // DESCRIPTION (BIG TEXTAREA)
+          .form-group
+            label Description
+            textarea(name="description" rows="12" required)
+
+          // IMAGE (OPTIONAL BUT GOOD)
+          .form-group
+            label Blog Image
+            input(type="file" name="image" width ="250px" height="250px")
+
+          button(type="submit")
+            i.fa-solid.fa-plus
+            |  Publish Blog
+
+        br
+
+        a(href="/dashboard") Back to Dashboard

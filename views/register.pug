@@ -1,0 +1,126 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+
+    title Register | Blog-Master-Pro
+
+    link(rel="stylesheet" href="/css/auth.css")
+
+    link(
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    )
+
+  body
+
+    .auth-container
+
+      .auth-card
+
+        h1 Blog-Master-Pro
+        h2 Register
+
+        if error_msg
+          .message.error= error_msg
+
+        if success_msg
+          .message.success= success_msg
+
+        form(action="/register" method="POST")
+
+          // FIRST NAME
+          .form-group
+            label(for="firstName")
+              i.fa-solid.fa-user
+              |  First Name
+
+            input(type="text" name="firstName" id="firstName" required)
+
+          // LAST NAME
+          .form-group
+            label(for="lastName")
+              i.fa-solid.fa-user
+              |  Last Name
+
+            input(type="text" name="lastName" id="lastName" required)
+
+          // EMAIL
+          .form-group
+            label(for="email")
+              i.fa-solid.fa-envelope
+              |  Email
+
+            input(type="email" name="email" id="email" required)
+
+          // ROLE SELECT (NEW)
+          .form-group
+            label(for="role")
+              i.fa-solid.fa-user-shield
+              |  Role
+
+            select(name="role" id="role" required)
+
+              option(value="user") User
+              option(value="admin") Admin
+
+          // PASSWORD
+          .form-group.password-wrapper
+            label(for="password")
+              i.fa-solid.fa-lock
+              |  Password
+
+            .input-box
+              input(
+                type="password"
+                name="password"
+                id="password"
+                required
+              )
+
+              i.fa-solid.fa-eye.toggle-password(
+                onclick="togglePassword('password', this)"
+              )
+
+          // CONFIRM PASSWORD
+          .form-group.password-wrapper
+            label(for="confirmPassword")
+              i.fa-solid.fa-lock
+              |  Confirm Password
+
+            .input-box
+              input(
+                type="password"
+                name="confirmPassword"
+                id="confirmPassword"
+                required
+              )
+
+              i.fa-solid.fa-eye.toggle-password(
+                onclick="togglePassword('confirmPassword', this)"
+              )
+
+          button(type="submit")
+            i.fa-solid.fa-user-plus
+            |  Register
+
+        p.switch-link
+          | Already have an account?
+          a(href="/login") Login
+
+    // PASSWORD TOGGLE SCRIPT
+    script.
+      function togglePassword(fieldId, icon) {
+        const input = document.getElementById(fieldId);
+
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }

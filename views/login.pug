@@ -1,0 +1,88 @@
+doctype html
+html(lang="en")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+
+    title Login | Blog-Master-Pro
+
+    link(rel="stylesheet" href="/css/auth.css")
+
+    link(
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+    )
+
+  body
+
+    .auth-container
+
+      .auth-card
+
+        h1 Blog-Master-Pro
+        h2 Login
+
+        if error_msg
+          .message.error= error_msg
+
+        if success_msg
+          .message.success= success_msg
+
+        form(action="/login" method="POST")
+
+          // EMAIL
+          .form-group
+            label(for="email")
+              i.fa-solid.fa-envelope
+              |  Email
+
+            input(
+              type="email"
+              name="email"
+              id="email"
+              placeholder="Enter your email"
+              required
+            )
+
+          // PASSWORD WITH TOGGLE
+          .form-group.password-wrapper
+            label(for="password")
+              i.fa-solid.fa-lock
+              |  Password
+
+            .input-box
+              input(
+                type="password"
+                name="password"
+                id="password"
+                placeholder="Enter your password"
+                required
+              )
+
+              i.fa-solid.fa-eye.toggle-password(
+                onclick="togglePassword('password', this)"
+              )
+
+          button(type="submit")
+            i.fa-solid.fa-right-to-bracket
+            |  Login
+
+        p.switch-link
+          | Don't have an account?
+          a(href="/") Register
+
+    // PASSWORD TOGGLE SCRIPT
+    script.
+      function togglePassword(fieldId, icon) {
+        const input = document.getElementById(fieldId);
+
+        if (input.type === "password") {
+          input.type = "text";
+          icon.classList.remove("fa-eye");
+          icon.classList.add("fa-eye-slash");
+        } else {
+          input.type = "password";
+          icon.classList.remove("fa-eye-slash");
+          icon.classList.add("fa-eye");
+        }
+      }

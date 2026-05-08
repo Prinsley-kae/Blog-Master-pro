@@ -64,10 +64,14 @@ html(lang="en")
           each blog in blogs
             .blog-card
 
+              // =========================
               // TITLE
+              // =========================
               h3= blog.title
 
+              // =========================
               // IMAGE
+              // =========================
               if blog.image
                 .blog-image
                   img(
@@ -76,19 +80,34 @@ html(lang="en")
                     style="width:100%; border-radius:8px; margin-bottom:10px;"
                   )
 
+              // =========================
               // DESCRIPTION (PARAGRAPHS)
+              // =========================
               .blog-content
                 each paragraph in blog.description.split('\n\n')
                   p= paragraph
 
+              // =========================
               // STATUS
+              // =========================
               p
                 | Status: 
                 strong #{blog.approveStatus}
 
+              // =========================
               // AUTHOR
-              small
+              // =========================
+              strong
                 | Author: #{blog.author.firstName} #{blog.author.lastName}
+
+              br
+
+              // =========================
+              // DATE FROM DATABASE
+              // =========================
+              strong
+                | Date Created: 
+                strong #{new Date(blog.createdAt).toLocaleString()}
 
               hr
 
@@ -115,7 +134,8 @@ html(lang="en")
                   button.action-btn(type="submit")
                     i.fa-solid.fa-trash
                     |  Delete
+
                 form.action
                   button.action-btn(type="button" onclick="window.print()")
-                   i.fa-solid.fa-print
-                   |  Print
+                    i.fa-solid.fa-print
+                    |  Print
